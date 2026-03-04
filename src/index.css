@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* make it NOT look like default HTML */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-[#cfcfcf] text-black; }
+  a { @apply no-underline text-inherit; }
+}
+
+html, body { height: 100%; }
+body { margin: 0; background: #cfcfcf; }
+body { font-family: "Sora", system-ui, sans-serif; }
+
+
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+
+
+/* Glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(14px);
+}
+
+
+/* Soft spotlight glow on hover */
+.glass-glow {
+  position: relative;
+  overflow: hidden;
+}
+.glass-glow::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(182, 255, 60, 0.20),
+      transparent 40%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+.glass-glow:hover::before {
+  opacity: 1;
+}
+
+.glass {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  backdrop-filter: blur(14px);
+}
+
+.noise::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+  opacity:.22;
+  pointer-events:none;
+  mix-blend-mode: soft-light;
+}
